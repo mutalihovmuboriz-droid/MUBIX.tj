@@ -1,483 +1,457 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tg">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Diet Soda | Pure Zero Refreshment</title>
-<meta name="description" content="Experience the crisp, clean taste of Diet Soda. Zero sugar, zero compromise.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Inter:wght@400;500&family=Manrope:wght@400;700&family=Galada&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MUBIX TJ — Вебсайт, Telegram-бот, AI-админ ва барнома барои тиҷорат</title>
+<meta name="description" content="MUBIX TJ — вебсайт, Telegram-бот ва AI-админ барои тиҷорат. Сайты, Telegram-боты и AI-админ для бизнеса. Websites, Telegram bots and AI admin for business.">
+<meta property="og:title" content="MUBIX TJ">
+<meta property="og:description" content="Website · Telegram bot · AI admin — Тоҷикӣ · Русский · English">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MUBIX TJ","telephone":"+992714577575"}</script>
 <style>
-:root{--bg-color:#0a0a0a;--text-color:#fff;--accent-color:#fff;--muted-color:rgba(255,255,255,.7);--glass-bg:rgba(255,255,255,.05);--glass-border:rgba(255,255,255,.1);--font-main:'Inter',sans-serif;--font-heading:'Galada',cursive;--bg-inner:#0b8a78;--bg-mid:#044e3b;--bg-outer:#011411}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:radial-gradient(circle at center,var(--bg-inner) 0%,var(--bg-mid) 50%,var(--bg-outer) 100%);color:var(--text-color);font-family:var(--font-main);overflow:hidden;height:100vh;transition:background 1.2s cubic-bezier(.4,0,.2,1)}
-body.blue-theme{--bg-inner:#0b4f8a;--bg-mid:#04294e;--bg-outer:#010c14}
-
-#bubbles-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
-.bubble-img{position:absolute;pointer-events:none}
-@keyframes floatUpImg{0%{transform:translateY(0) translateX(0) rotate(0);opacity:0}10%{opacity:.4}90%{opacity:.4}100%{transform:translateY(-110vh) translateX(30px) rotate(360deg);opacity:0}}
-
-.header{display:flex;justify-content:space-between;align-items:center;padding:2rem 4%;position:fixed;top:0;width:100%;z-index:100}
-.logo{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:1.2rem;font-family:var(--font-heading)}
-.nav{display:flex;gap:.5rem;background:var(--glass-bg);padding:.4rem;border-radius:100px;border:1px solid var(--glass-border)}
-.nav.glass{position:relative;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);box-shadow:0 8px 32px rgba(0,0,0,.1),inset 0 0 0 1px rgba(255,255,255,.1);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-.nav-item{font-family:'Manrope',sans-serif;color:var(--muted-color);text-decoration:none;font-size:.85rem;font-weight:500;padding:.5rem 1.2rem;border-radius:100px;transition:all .3s ease}
-.nav-item:hover,.nav-item.active{background:#fbcfe8;color:#011d17}
-.contact-btn{background:rgba(0,0,0,.5);color:#fff;border:none;padding:.9rem 2rem;border-radius:100px;font-weight:600;font-size:.85rem;cursor:pointer;transition:all .3s ease;box-shadow:none}
-.contact-btn:hover{background:rgba(0,0,0,.7);transform:translateY(-2px);box-shadow:none}
-
-.hero{height:100vh;display:flex;align-items:center;justify-content:center;padding:0 4%;padding-top:5rem}
-.hero-content{display:flex;justify-content:space-between;align-items:stretch;width:100%;max-width:100%;padding:0;height:100%;position:relative}
-.main-title,.side-title{font-family:var(--font-heading);font-size:clamp(5rem,10vw,12rem);line-height:.8;font-weight:400;text-transform:none;white-space:nowrap;color:#fff;letter-spacing:normal}
-.outline{color:var(--text-color)}
-
-.leaves-container{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1;transition:transform .1s ease-out}
-.leaf{position:absolute;width:60px;height:60px;pointer-events:none;z-index:-1;filter:drop-shadow(0 5px 15px rgba(0,0,0,.2))}
-.l1{top:10%;left:15%}
-.l2{top:40%;left:80%;width:140px;height:140px;opacity:.4}
-.l3{top:70%;left:75%;width:80px;height:80px}
-.l4{top:85%;left:20%;width:120px;height:120px;opacity:.3}
-
-.hero-left{display:flex;flex-direction:column;height:100%;padding:6rem 0;gap:2rem;z-index:100}
-@keyframes fadeInEntry{to{opacity:1;transform:none}}
-.description{color:var(--muted-color);font-size:1.1rem;line-height:1.6;max-width:400px}
-.primary-btn{display:flex;align-items:center;gap:1.5rem;background:rgba(0,0,0,.5);color:#fff;border:none;padding:.4rem .4rem .4rem 1.5rem;border-radius:100px;font-weight:700;cursor:pointer;width:fit-content;transition:all .3s ease;box-shadow:none}
-.primary-btn:hover{background:rgba(0,0,0,.7);transform:translateY(-3px);box-shadow:none}
-.plus-icon{background:#fbcfe8;color:#011d17;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:1.4rem;font-weight:900;line-height:1;padding-bottom:2px;border:none}
-.award-badge{display:flex;align-items:center;gap:1rem;margin-top:auto}
-.award-icon{width:48px;height:48px;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:12px;display:flex;align-items:center;justify-content:center}
-.award-text{display:flex;flex-direction:column}
-.award-title{font-size:.7rem;letter-spacing:.1em;color:var(--muted-color)}
-.award-subtitle{font-size:.85rem;font-weight:600}
-
-.berries-container{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:110;transition:transform .1s ease-out}
-.berries-container-bg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;transition:transform .1s ease-out}
-.berry{position:absolute;width:120px;height:120px;outline:none;--progress-bar-color:transparent;filter:drop-shadow(0 10px 20px rgba(0,0,0,.3));transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.berry.no-animation{animation:none!important}
-.b1{top:25%;left:30%;width:220px;height:220px}
-.b2{top:60%;left:42%;width:100px;height:100px}
-.b3{top:30%;left:62%;width:250px;height:250px}
-.b4{top:15%;left:48%;width:140px;height:140px}
-.b5{top:75%;left:20%;width:120px;height:120px}
-.b6{top:45%;left:75%;width:180px;height:180px}
-.b7{top:15%;left:40%;width:80px;height:80px;opacity:.7}
-.b8{top:50%;left:55%;width:70px;height:70px;opacity:.6}
-.b9{top:80%;left:35%;width:75px;height:75px;opacity:.7}
-
-.hero-center{display:flex;justify-content:center;align-items:center;position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;opacity:0;animation:fadeIn 1.5s ease-out .3s forwards,float 6s ease-in-out infinite;pointer-events:none;background:radial-gradient(circle at center,rgba(16,185,129,.1) 0%,transparent 70%)}
-@keyframes fadeIn{to{opacity:1}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
-.main-product-3d{width:80vw;height:80vh;outline:none;--progress-bar-color:transparent;--poster-color:transparent;z-index:1;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(25deg);pointer-events:none}
-.main-product-3d[camera-controls]{pointer-events:auto}
-
-.hero-right{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;text-align:right;height:100%;padding:6rem 0;z-index:100;width:450px;pointer-events:none}
-@keyframes fadeInLeft{to{opacity:1;transform:translateX(0)}}
-.product-carousel{display:flex;flex-direction:column;gap:1.5rem;align-items:flex-end;pointer-events:auto}
-.carousel-cards{display:flex;gap:1rem}
-.card{background:var(--glass-bg);border:1px solid var(--glass-border);padding:1rem;padding-top:5rem;border-radius:28px;display:flex;flex-direction:column;align-items:center;gap:1.5rem;cursor:pointer;transition:all .4s cubic-bezier(.175,.885,.32,1.275);width:135px;position:relative;backdrop-filter:blur(10px);text-align:center}
-.card:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4)}
-.card.active{border-color:#fbcfe8;border-width:1px;background:var(--glass-bg);box-shadow:none}
-.card img{width:140px;height:auto;margin-top:-8rem;filter:drop-shadow(0 20px 35px rgba(0,0,0,.5));transition:transform .5s cubic-bezier(.34,1.56,.64,1)!important;display:block;will-change:transform;pointer-events:none}
-.card:hover img{transform:translateY(-30px) rotate(-12deg) scale(1.15)!important}
-.card-info{display:flex;flex-direction:column;font-size:.7rem;width:100%;word-wrap:break-word}
-.card-info span:first-child{font-weight:600}
-.card-info span:last-child{color:var(--muted-color)}
-.carousel-nav{display:flex;gap:1rem}
-.nav-arrow{background:var(--glass-bg);border:1px solid var(--glass-border);color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .3s}
-.nav-arrow:hover{background:rgba(255,255,255,.1)}
-.side-title{align-self:flex-end;text-align:right}
-
-@keyframes shine{from{transform:translateX(-100%) rotate(45deg)}to{transform:translateX(200%) rotate(45deg)}}
-@media (max-width:1200px){.main-product-3d{width:100vw;height:60vh;top:40%}}
-@media (max-width:1200px){.hero-content{grid-template-columns:1fr;padding-top:8rem}.hero-center{order:-1}.main-title,.side-title{font-size:5rem}.hero-right{align-items:center;text-align:center}.side-title{align-self:center;text-align:center}}
+    #netlify-deploy-badge, 
+.netlify-badge {
+    display: none !important;
+}
+:root{--bg:#0a0a0a;--v:#e8dfc9;--line:rgba(255,255,255,.1);--mut:rgba(255,255,255,.6);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--bg)}
+body{font:300 16px/1.65 Inter,system-ui,sans-serif;color:#fff;background:var(--bg);-webkit-text-size-adjust:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--v);outline-offset:2px}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:999px;font:500 14px Inter,sans-serif;border:0;cursor:pointer;text-decoration:none;background:var(--v);color:#0a0a0a;transition:background .2s}
+.btn:hover{background:#f3ecdc}
+.btn.g{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}.btn.g:hover{background:rgba(255,255,255,.07)}
+.btn.wa{background:#25D366;color:#06260f}.btn.wa:hover{background:#2fe173}
+.btn.big{padding:16px 28px;font-size:15px;width:100%;justify-content:center;border-radius:16px}
+.lq,.ag{background:rgba(255,255,255,.01);background-blend-mode:luminosity;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);box-shadow:inset 0 1px 1px rgba(255,255,255,.1);position:relative;overflow:hidden;color:#fff}
+.lq:hover,.ag:hover{background:rgba(255,255,255,.07)}
+.lq::before,.ag::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.lq::before{background:linear-gradient(180deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,.15) 20%,rgba(255,255,255,0) 40%,rgba(255,255,255,0) 60%,rgba(255,255,255,.15) 80%,rgba(255,255,255,.45) 100%)}
+.ag{box-shadow:inset 0 1px 1px rgba(255,255,255,.1),0 0 40px -12px rgba(232,223,201,.5)}
+.ag::before{background:linear-gradient(180deg,rgba(232,223,201,.65) 0%,rgba(232,223,201,.16) 30%,rgba(232,223,201,0) 50%,rgba(232,223,201,.16) 75%,rgba(232,223,201,.55) 100%)}
+svg.i{width:18px;height:18px;fill:currentColor}
+svg.ic{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.grain{position:fixed;inset:0;z-index:45;pointer-events:none;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.logo{white-space:nowrap;font:400 24px Fraunces,Cormorant,serif;letter-spacing:.02em;text-decoration:none}
+.logo i{font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.3em;color:rgba(255,255,255,.45);margin-left:8px;text-transform:uppercase}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pill{background:rgba(18,18,18,.72);border:1px solid rgba(255,255,255,.09);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:999px}
+header{position:sticky;top:0;z-index:50;padding:14px 0 6px;pointer-events:none}
+header .w,.hero .w{max-width:1400px}
+header .w>*{pointer-events:auto}
+.hb{display:flex;align-items:center;justify-content:space-between;gap:14px;position:relative}
+.lgo{display:inline-flex;align-items:center;height:54px;padding:0 28px;font:800 25px Inter,sans-serif;letter-spacing:-.04em;text-decoration:none;color:#fff}
+.lgo b{color:#e8dfc9}
+nav.pill{padding:5px}
+nav ul{display:flex;gap:0;list-style:none;padding:0;font-size:14.5px;align-items:center}
+nav a{display:block;white-space:nowrap;text-decoration:none;color:rgba(255,255,255,.62);padding:11px 11px;border-radius:999px;transition:color .2s,background .2s}
+nav a:hover{color:#fff}
+nav a.on{background:#e8dfc9;color:#0a0a0a}
+.rt{display:flex;align-items:center;gap:10px}
+.lg{display:flex;gap:4px;padding:4px}
+.lg button{background:none;border:0;color:rgba(255,255,255,.7);font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.1em;min-width:44px;height:44px;border-radius:50%;cursor:pointer}
+.lg button[aria-pressed=true]{background:#0a0a0a;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+#bg{display:none;place-items:center;color:#fff;width:54px;height:54px;font-size:20px;cursor:pointer}
+.pb{display:inline-flex;align-items:center;gap:14px;padding:8px 8px 8px 26px;border-radius:999px;font:500 17px Inter,sans-serif;text-decoration:none;background:#e8dfc9;color:#0a0a0a;border:1px solid transparent;transition:background .2s,transform .2s}
+.pb i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#0a0a0a;color:#fff;flex:none}
+.pb i svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pb:hover{background:#f3ecdc;transform:translateY(-2px)}
+.pb.d{background:rgba(255,255,255,.03);color:#fff;border-color:rgba(255,255,255,.12)}
+.pb.d i{background:rgba(255,255,255,.08)}
+.pb.d:hover{background:rgba(255,255,255,.09)}
+.pb.nb{padding:6px 6px 6px 22px;font-size:15px;height:54px}
+.pb.nb i{width:40px;height:40px}
+.hero{position:relative;min-height:calc(100svh - 60px);display:flex;align-items:flex-end;overflow:hidden;padding:20px 0 96px;z-index:3}
+.hero .hc{width:100%;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;color:#f3ecdc;font-size:clamp(15px,1.5vw,20px);position:relative;z-index:6}
+.top svg{width:120px;height:14px;stroke:currentColor;fill:none;stroke-width:1.5;flex:none}
+.stage{position:relative;margin:clamp(10px,3vw,40px) auto clamp(70px,10vw,140px);user-select:none}
+.word{display:block;text-align:center;white-space:nowrap;font:400 clamp(104px,23vw,430px)/.84 Anton,'Bebas Neue',Impact,sans-serif;text-transform:uppercase;color:#e8dfc9}
+.word.ol{position:absolute;left:0;right:0;top:0;color:transparent;-webkit-text-stroke:1.5px rgba(243,236,220,.95);z-index:3;pointer-events:none}
+.me{position:absolute;left:50%;bottom:-34%;height:158%;max-width:none;transform:translateX(-50%);z-index:2;object-fit:contain;-webkit-mask-image:linear-gradient(#000 62%,transparent 98%);mask-image:linear-gradient(#000 62%,transparent 98%)}
+.low{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;position:relative;z-index:6}
+.gr{font:400 12px 'IBM Plex Mono',monospace;letter-spacing:.3em;text-transform:uppercase;color:rgba(232,223,201,.6);margin-bottom:14px}
+.nm{font:700 clamp(30px,3.4vw,46px)/1.05 Inter,sans-serif;letter-spacing:-.03em;margin-bottom:14px}
+.low p{color:rgba(255,255,255,.6);font-size:clamp(16px,1.5vw,19px);max-width:520px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.bf{opacity:0;animation:bf 1.1s cubic-bezier(.2,.7,.2,1) var(--d) forwards}
+.pu{animation:bf 1.1s cubic-bezier(.2,.7,.2,1) var(--d) forwards,ap 7s ease-in-out 1.5s infinite}
+@keyframes bf{from{opacity:0;filter:blur(20px);transform:translateY(40px)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes ap{0%,100%{box-shadow:0 0 40px -14px rgba(232,223,201,.45)}50%{box-shadow:0 0 64px -8px rgba(232,223,201,.72)}}
+@keyframes fo{to{opacity:1}}
+canvas#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+#sp{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,#bfb08a,#f3ecdc);z-index:70}
+section.s{padding:clamp(80px,12vw,150px) 0;position:relative;z-index:3}
+h2{font:400 clamp(34px,5vw,64px)/1.02 Fraunces,Cormorant,serif;letter-spacing:-.015em;margin-bottom:18px}
+h3{font:500 17px/1.35 Inter,sans-serif;margin-bottom:6px}
+.lead{color:var(--mut);font-size:17px;max-width:460px}
+.rv{opacity:0;filter:blur(14px);transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),filter .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.rv.in{opacity:1;filter:none;transform:none}
+.big{font:400 clamp(24px,3.6vw,46px)/1.22 Fraunces,Cormorant,serif;letter-spacing:-.01em;max-width:1000px;margin-top:30px}
+.big span{opacity:.16;transition:opacity .5s}.big span.on{opacity:1}
+.sp{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.stk{position:sticky;top:110px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:34px 0;border-top:1px solid var(--line);transition:padding .4s,opacity .9s,filter .9s,transform .9s}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row h3{font:400 clamp(24px,2.8vw,36px)/1.1 Fraunces,Cormorant,serif;margin:0;transition:color .3s}
+.row p{color:var(--mut)}
+.row:hover{padding-left:14px}.row:hover h3{color:#f3ecdc}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.ar{display:flex;gap:10px;margin-bottom:18px}
+.ar button{width:46px;height:46px;border-radius:50%;border:0;font-size:18px;cursor:pointer}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 30px;margin:30px -20px 0;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.cd{--x:50%;--y:0;flex:0 0 min(310px,80vw);scroll-snap-align:start;min-height:400px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;padding:26px;background:radial-gradient(260px circle at var(--x) var(--y),rgba(232,223,201,.22),transparent 65%),rgba(255,255,255,.03)}
+.tic{width:46px;height:46px;fill:none;stroke:var(--v);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;margin-bottom:auto}
+.cd h3{font:400 29px/1.1 Fraunces,Cormorant,serif;margin:60px 0 10px}
+.cd p{color:var(--mut);font-size:15px;margin-bottom:22px;min-height:3.3em}
+.cd .btn{align-self:flex-start}
+.tw{position:relative;padding-left:44px}
+.tw::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.fl{position:absolute;left:7px;top:6px;width:2px;height:0;background:linear-gradient(#f3ecdc,#e8dfc9);box-shadow:0 0 14px #e8dfc9}
+#hw{list-style:none;padding:0;display:grid;gap:56px}
+#hw li{position:relative;opacity:.3;transition:opacity .5s}#hw li.on{opacity:1}
+#hw li::before{content:"";position:absolute;left:-44px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid rgba(255,255,255,.25);transition:.4s}
+#hw li.on::before{border-color:var(--v);background:var(--v);box-shadow:0 0 16px var(--v)}
+#hw h3{font:400 clamp(26px,3vw,38px)/1.1 Fraunces,Cormorant,serif;margin-bottom:10px}
+#hw p{color:var(--mut);max-width:460px}
+.cs{display:grid;grid-template-columns:250px 1fr;margin-top:44px;border:1px solid var(--line);border-radius:26px;overflow:hidden;background:rgba(255,255,255,.035);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.sl{padding:28px 18px;border-right:1px solid var(--line);background:rgba(0,0,0,.22)}
+#stl{list-style:none;padding:0;display:grid;gap:4px}
+#stl button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:10px;font-size:14px;color:rgba(255,255,255,.35)}
+#stl button:focus-visible{outline:2px solid var(--v)}
+#stl button::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor;flex:none}
+#stl li.on button{color:#fff;background:rgba(232,223,201,.14)}
+#stl li.on button::before{background:var(--v);border-color:var(--v);box-shadow:0 0 10px var(--v)}
+#stl li.dn button{color:#f3ecdc;cursor:pointer}#stl li.dn button::before{background:currentColor}
+.pane{padding:34px;min-width:0}
+.pn{font:400 12px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:rgba(255,255,255,.5)}
+.pg{height:4px;background:var(--line);border-radius:3px;margin:8px 0 26px}.pg i{display:block;height:100%;background:var(--v);border-radius:3px;transition:width .4s;width:12%;box-shadow:0 0 12px rgba(232,223,201,.6)}
+.st{display:none}.st.on{display:block;animation:sin .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes sin{from{opacity:0;transform:translateX(26px)}}
+.st>h3{font:400 32px/1.1 Fraunces,Cormorant,serif;margin-bottom:22px}
+fieldset{border:0;padding:0;min-width:0}
+.fd{display:block;margin-bottom:20px}
+.lb{display:block;font-weight:500;font-size:15px;margin-bottom:8px;padding:0}
+.op{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.op label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;font-size:15px;background:rgba(255,255,255,.03)}
+.op label:has(input:checked){border-color:var(--v);background:rgba(232,223,201,.15)}
+input[type=radio],input[type=checkbox]{accent-color:var(--v);width:18px;height:18px}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;font:300 16px Inter,sans-serif;color:#fff;background:rgba(255,255,255,.05)}
+input:focus,textarea:focus{border-color:var(--v);outline:0;box-shadow:0 0 0 3px rgba(232,223,201,.25)}
+.er{color:#ff9a90;min-height:24px;margin:8px 0}
+.nv{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
+.sm{display:grid;grid-template-columns:170px 1fr;gap:8px 16px;font-size:15px;background:rgba(255,255,255,.05);border-radius:12px;padding:18px;margin-bottom:18px}
+.sm dt{color:var(--mut)}.sm dd{word-break:break-word}
+.fq{display:block}
+details{border-bottom:1px solid var(--line)}details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:22px 40px 22px 0;position:relative;list-style:none;font:400 clamp(19px,2vw,25px)/1.25 Fraunces,Cormorant,serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:16px;font:300 30px Inter;color:var(--v);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 22px;color:var(--mut);max-width:620px}
+.mega{font:400 clamp(36px,6.4vw,88px)/1 Fraunces,Cormorant,serif;letter-spacing:-.015em;max-width:960px}.mega span,.mega em{display:block}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:52px}
+.ci{border:1px solid var(--line);border-radius:24px;padding:34px;background:radial-gradient(120% 80% at 0% 100%,rgba(232,223,201,.24),transparent 60%),rgba(255,255,255,.03);display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.ci strong{font:400 clamp(26px,3vw,40px)/1.1 Fraunces,Cormorant,serif}
+.ci p{color:var(--mut)}
+#cf{display:grid;gap:14px;align-content:start}
+footer{background:#050505;color:rgba(255,255,255,.6);padding:56px 0 0;font-size:14px;position:relative;z-index:3;overflow:hidden}
+.fg{display:grid;grid-template-columns:1.2fr 2fr auto;gap:32px}
+footer ul{list-style:none;padding:0;columns:2;gap:24px}footer li{margin-bottom:8px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+.mw{font:400 clamp(70px,19vw,270px)/.82 Fraunces,Cormorant,serif;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.2);text-align:center;letter-spacing:-.02em;margin-top:50px;user-select:none}
+.cp{padding:18px 0 22px}
+.fw{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;color:#06260f;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.fw svg{width:30px;height:30px;fill:currentColor}
+.svg3{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:44px}
+.sv{border:1px solid var(--line);border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:14px;background:radial-gradient(240px circle at 100% 0,rgba(232,223,201,.14),transparent 65%),rgba(255,255,255,.03);transition:transform .3s,border-color .3s}
+.sv:hover{transform:translateY(-6px);border-color:rgba(232,223,201,.4)}
+.sn{font:400 12px 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#e8dfc9}
+.sv h3{font:700 clamp(28px,3vw,38px)/1.05 Inter,sans-serif;letter-spacing:-.03em;margin:30px 0 0}
+.sv p{color:var(--mut)}
+.sv ul{list-style:none;padding:0;display:grid;gap:8px;margin:6px 0 18px;font-size:15px;color:rgba(255,255,255,.82)}
+.sv li{padding-left:22px;position:relative}
+.sv li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:#e8dfc9}
+.sv .pb{margin-top:auto;align-self:flex-start}
+@media(max-width:900px){.svg3{grid-template-columns:1fr}}
+.pj{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:44px}
+.pr{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:28px;overflow:hidden;text-decoration:none;color:#fff;background:rgba(255,255,255,.03);transition:transform .3s,border-color .3s}
+a.pr:hover{transform:translateY(-6px);border-color:rgba(232,223,201,.4)}
+.pv{height:210px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:20px;background:radial-gradient(70% 90% at 50% 0,rgba(232,223,201,.22),transparent 70%),#111}
+.pv span{font:700 22px Inter,sans-serif;padding:12px 22px;border-radius:16px;background:#e8dfc9;color:#0a0a0a;transform:rotate(-3deg)}
+.pv span:nth-child(2){transform:rotate(2deg)}.pv span:nth-child(3){transform:rotate(-1deg)}
+.pt{padding:28px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;flex:1}
+.pt h3{font:700 clamp(26px,2.6vw,34px)/1.1 Inter,sans-serif;letter-spacing:-.03em;margin:0}
+.pt p{color:var(--mut)}
+.pt .pb{margin-top:auto}
+.tag{font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#e8dfc9;border:1px solid rgba(232,223,201,.35);border-radius:999px;padding:6px 12px}
+.pr.soon .pt{justify-content:center;gap:16px}.pr.soon .pb{margin-top:6px}
+.pr.soon{justify-content:center;border-style:dashed;background:transparent}
+@media(max-width:900px){.pj{grid-template-columns:1fr}}
+@media(max-width:900px){
+.sp,.cs,.cg,.fg{grid-template-columns:1fr}.sp{gap:30px}.stk{position:static}
+.row{grid-template-columns:1fr;gap:8px}
+.sl{display:none}.pane{padding:20px}.sm{grid-template-columns:1fr;gap:2px}.sm dd{margin-bottom:10px}
+}
+@media(max-width:1340px){
+#bg{display:grid}
+nav.pill{display:none;position:absolute;left:0;right:0;top:66px;border-radius:26px;padding:10px;background:rgba(10,10,10,.96)}
+nav.open{display:block}nav ul{flex-direction:column;align-items:stretch;gap:2px}
+.rt{margin-left:auto}
+}
+@media(max-width:640px){.word{font-size:34vw}.hero{padding-bottom:96px}.pb.nb{display:none}.lgo{height:48px;padding:0 20px;font-size:22px}#bg{width:48px;height:48px}.top svg{display:none}.low{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bf,.pu{animation:fo .6s ease-out var(--d) forwards}.rv{opacity:1;filter:none;transform:none;transition:none}.big span{opacity:1}.st.on{animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
-<div id="bubbles-container"></div>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas><div id="sp"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></symbol></svg>
 
-<header class="header">
-  <div class="logo">
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 8V16M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    <span>Soda</span>
-  </div>
-  <nav class="nav glass">
-    <a href="#" class="nav-item active">Home</a>
-    <a href="#" class="nav-item">Ingredients</a>
-    <a href="#" class="nav-item">Taste</a>
-    <a href="#" class="nav-item">Eco</a>
-    <a href="#" class="nav-item">Reviews</a>
-  </nav>
-  <button class="contact-btn">Contact Us</button>
+<header>
+<div class="w hb">
+<a class="lgo pill" href="#home" aria-label="MUBIX TJ">mubix<b>.</b></a>
+<nav id="nv" class="pill" aria-label="Main">
+<ul>
+<li><a href="#home" data-t="Асосӣ|Главная|Home"></a></li>
+<li><a href="#services" data-t="Хизматҳо|Услуги|Services"></a></li>
+<li><a href="#projects" data-t="Лоиҳаҳо|Проекты|Projects"></a></li>
+<li><a href="#how" data-t="Чӣ тавр кор мекунем|Как мы работаем|How we work"></a></li>
+<li><a href="#faq" data-t="Саволҳо|Вопросы|FAQ"></a></li>
+<li><a href="#contact" data-t="Тамос|Контакты|Contact"></a></li>
+</ul>
+</nav>
+<div class="rt">
+<div class="lg pill" role="group" aria-label="Language"><button data-l="tg">TJ</button><button data-l="ru">RU</button><button data-l="en">EN</button></div>
+<a class="pb nb" href="#order"><span data-t="Фармоиш|Заказать|Order"></span><i><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+<button id="bg" class="pill" aria-label="Menu" aria-expanded="false" aria-controls="nv">☰</button>
+</div>
+</div>
 </header>
 
-<main class="hero">
-<div class="hero-content">
-
-  <div class="leaves-container">
-    <model-viewer class="leaf l1" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/leaves.glb" environment-image="neutral" exposure="1.0" interaction-prompt="none" camera-orbit="45deg 75deg 105%"></model-viewer>
-    <model-viewer class="leaf l2" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/leaves.glb" environment-image="neutral" exposure="1.0" interaction-prompt="none" camera-orbit="-30deg 60deg 105%"></model-viewer>
-    <model-viewer class="leaf l3" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/leaves.glb" environment-image="neutral" exposure="1.0" interaction-prompt="none" camera-orbit="120deg 85deg 105%"></model-viewer>
-    <model-viewer class="leaf l4" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/leaves.glb" environment-image="neutral" exposure="1.0" interaction-prompt="none" camera-orbit="10deg 45deg 105%"></model-viewer>
-  </div>
-
-  <div class="hero-left">
-    <h1 class="main-title large-animation-1"><span class="outline">Pure</span><br>Zero</h1>
-    <p class="description">Unleash the crisp taste of zero sugar. <br>Refreshment redefined in every bubble — <br>all in one sleek design.</p>
-    <div class="cta-group">
-      <button class="primary-btn">Shop Now<span class="plus-icon">+</span></button>
-    </div>
-    <div class="award-badge">
-      <div class="award-icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 15L15 18L19 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
-      <div class="award-text">
-        <span class="award-title">DESIGN AWARDS</span>
-        <span class="award-subtitle">PREMIUM BEVERAGE 2025</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="berries-container-bg">
-    <model-viewer class="berry b7" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" environment-image="neutral" exposure="1.0" interaction-prompt="none" camera-orbit="-20deg 110deg 105%"></model-viewer>
-    <model-viewer class="berry b8" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" environment-image="neutral" exposure="1.0" interaction-prompt="none" camera-orbit="160deg 45deg 105%"></model-viewer>
-    <model-viewer class="berry b9" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" environment-image="neutral" exposure="1.0" interaction-prompt="none" camera-orbit="45deg 20deg 105%"></model-viewer>
-  </div>
-
-  <div class="hero-center">
-    <model-viewer id="product-model" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/deit_soda2.glb" alt="Diet Soda 3D Model" camera-controls disable-zoom shadow-intensity="0" environment-image="neutral" exposure="1.5" interaction-prompt="none" camera-orbit="0deg 90deg 380%" field-of-view="30deg" class="main-product-3d"></model-viewer>
-  </div>
-
-  <div class="berries-container">
-    <model-viewer class="berry b1" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="45deg 120deg 105%"></model-viewer>
-    <model-viewer class="berry b2" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="-120deg 45deg 105%"></model-viewer>
-    <model-viewer class="berry b3" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="200deg 90deg 105%"></model-viewer>
-    <model-viewer class="berry b4" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="10deg 20deg 105%"></model-viewer>
-    <model-viewer class="berry b5" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="-45deg 160deg 105%"></model-viewer>
-    <model-viewer class="berry b6" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="80deg 75deg 105%"></model-viewer>
-  </div>
-
-  <div class="hero-right">
-    <div class="product-carousel">
-      <div class="carousel-cards">
-        <div class="card active" data-flavor="classic">
-          <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/Green%20Soda.png" alt="Diet Classic">
-          <div class="card-info"><span>Diet Classic</span><span>$2.99</span></div>
-        </div>
-        <div class="card" data-flavor="blue">
-          <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/Blue%20Soda.png" alt="Zero Lime" style="filter: brightness(0.7);">
-          <div class="card-info"><span>Zero Lime</span><span>$2.99</span></div>
-        </div>
-      </div>
-      <div class="carousel-nav">
-        <button class="nav-arrow">←</button>
-        <button class="nav-arrow">→</button>
-      </div>
-    </div>
-    <h2 class="side-title large-animation-1"><span class="outline">Refreshingly</span><br>Clean</h2>
-  </div>
-
+<main>
+<section class="hero" id="home">
+<div class="w hc">
+<h1 class="sr">MUBIX TJ — Muboriz, professional developer: websites, Telegram bots, AI admin</h1>
+<div class="top bf" style="--d:.2s"><span data-t="Барномасози касбӣ|Профессиональный программист|Professional programmer"></span><svg viewBox="0 0 120 14" aria-hidden="true"><path d="M0 7h118M112 1l6 6-6 6"/></svg></div>
+<div class="stage bf" style="--d:.35s" aria-hidden="true">
+<span class="word">MUBIX</span>
+<img class="me" src="muboriz.png" alt="" onerror="this.remove()">
+<span class="word ol">MUBIX</span>
 </div>
+<div class="low bf" style="--d:.6s">
+<div>
+<div class="gr" data-t="Салом, номи ман|Привет, меня зовут|Hi, my name is"></div>
+<div class="nm" data-t="Мубориз|Мубориз|Muboriz"></div>
+<p data-t="Профессионалӣ разработчик. Бизнеси шумо шабонарӯз кор мекунад.|Ваш бизнес работает круглосуточно.|Your business works around the clock."></p>
+</div>
+<div class="acts">
+<a class="pb" href="#order"><span data-t="Фармоиши вебсайт|Заказать сайт|Order a website"></span><i><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+<a class="pb d" href="#contact"><span data-t="Тамос|Связаться|Contact"></span><i><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="s" id="services"><div class="w">
+<div class="ey" data-t="Чӣ месозам|Что я делаю|What I build"></div>
+<h2 class="rv" data-t="Бештар муштарӣ — бо ҳар як хизмат|Больше клиентов — с каждой услугой|More customers, with every service"></h2>
+<div class="svg3"><article class="sv rv" style="--d:0.0s"><div class="sn">01</div><h3 data-t="Вебсайт|Сайт|Website"></h3><p data-t="Сайт, ки муштарӣ меорад. Зуд, зебо, барои телефон.|Сайт, который приводит клиентов. Быстрый, красивый, для телефона.|A site that brings customers. Fast, clean, mobile-ready."></p><a class="pb d" href="#order" data-pick="0"><span data-t="Фармоиш додан|Заказать|Order"></span><i><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a></article><article class="sv rv" style="--d:0.08s"><div class="sn">02</div><h3 data-t="Telegram-бот|Telegram-бот|Telegram bot"></h3><p data-t="Фармоишро худаш қабул мекунад, шабонарӯз.|Принимает заказы сам, круглосуточно.|Takes orders by itself, around the clock."></p><a class="pb d" href="#order" data-pick="4"><span data-t="Фармоиш додан|Заказать|Order"></span><i><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a></article><article class="sv rv" style="--d:0.16s"><div class="sn">03</div><h3 data-t="AI-админ|AI-админ|AI admin"></h3><p data-t="Ба муштариён ҷавоб медиҳад ва ариза ҷамъ мекунад.|Отвечает клиентам и собирает заявки.|Answers customers and collects leads."></p><a class="pb d" href="#order" data-pick="5"><span data-t="Фармоиш додан|Заказать|Order"></span><i><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a></article><article class="sv rv" style="--d:.24s"><div class="sn">04</div><h3 data-t="Барнома (App)|Приложение (App)|App"></h3><p data-t="Барои фармоиш, сабти ном ва ҳисобот.|Для заказов, записей и отчётов.|For orders, bookings and reports."></p><a class="pb d" href="#order" data-pick="6"><span data-t="Фармоиш додан|Заказать|Order"></span><i><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a></article></div>
+</div></section>
+
+<section class="s" id="projects"><div class="w">
+<div class="ey" data-t="Лоиҳаҳо|Проекты|Projects"></div>
+<h2 class="rv" data-t="Корҳои намунавӣ|Примеры работ|Sample work"></h2>
+<p class="lead rv" data-t="Лоиҳаҳои шахсӣ.|Личные проекты.|Personal projects."></p>
+<div class="pj">
+<a class="pr rv" href="https://mutalihovmuboriz-droid.github.io/MUBIX.challenge/" target="_blank" rel="noopener">
+<div class="pv" aria-hidden="true"><span>cat</span><span>apple</span><span>ball</span></div>
+<div class="pt"><span class="tag" data-t="Лоиҳаи шахсӣ|Личный проект|Personal project"></span>
+<h3>Mubix Challenge</h3>
+<p data-t="Бозии омӯзиши калимаҳои англисӣ барои тоҷикзабонҳо.|Игра для изучения английских слов для таджикоязычных.|A game for learning English words, for Tajik speakers."></p>
+<span class="pb d"><span data-t="Кушодан|Открыть|Open"></span><i><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></span></div>
+</a>
+<div class="pr soon rv" style="--d:.1s"><div class="pt"><span class="tag" data-t="Ба наздикӣ|Скоро|Coming soon"></span><h3 data-t="Лоиҳаи шумо дар ин ҷо|Ваш проект здесь|Your project here"></h3><p data-t="Аввалин муштариён — бо нархи махсус.|Первые клиенты — по особой цене.|First clients get a special price."></p><a class="pb" href="#order"><span data-t="Фармоиш додан|Заказать|Order"></span><i><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a></div></div>
+</div>
+</div></section>
+
+<section class="s" id="how"><div class="w sp">
+<div class="stk"><h2 class="rv" data-t="Чӣ тавр кор мекунем|Как мы работаем|How we work"></h2><p class="lead" data-t="Чор қадам.|Четыре шага.|Four steps."></p></div>
+<div class="tw"><i class="fl" id="fl"></i><ol id="hw"></ol></div>
+</div></section>
+
+<section class="s" id="order"><div class="w">
+<h2 class="rv" data-t="Фармоиш|Заказ|Place an order"></h2>
+<p class="lead rv" data-t="Анкетаро пур кунед — фармоиш ба WhatsApp меравад.|Заполните анкету — заказ уйдёт в WhatsApp.|Fill in the brief — your order goes to WhatsApp."></p>
+<div class="cs">
+<aside class="sl"><ul id="stl"></ul></aside>
+<div class="pane">
+<div class="pn"><span data-t="Қадам|Шаг|Step"></span> <b id="sn" style="font-weight:500">1 / 8</b></div>
+<div class="pg"><i id="pb"></i></div>
+<form id="fm" novalidate></form>
+<p class="er" id="er" role="alert"></p>
+<div class="nv"><button type="button" class="btn g" id="bk" data-t="Бозгашт|Назад|Back"></button><button type="button" class="btn" id="nx" data-t="Идома|Далее|Next"></button></div>
+</div>
+</div>
+</div></section>
+
+<section class="s" id="faq"><div class="w sp">
+<div class="stk"><h2 class="rv" data-t="Саволҳои зуд-зуд|Частые вопросы|Frequently asked questions"></h2></div>
+<div class="fq" id="fq"></div>
+</div></section>
+
+<section class="s" id="contact"><div class="w">
+<h2 class="mega rv"><span data-t="Бигӯед, чӣ лозим аст —|Расскажите, что вам нужно —|Tell us what you need —"></span><em class="at" data-t="ҷавоб медиҳем.|мы ответим.|we will reply."></em></h2>
+<div class="cg">
+<div class="ci rv">
+<div><p data-t="Дар WhatsApp нависед.|Напишите в WhatsApp.|Message us on WhatsApp."></p></div>
+<div><strong>MUBIX TJ<br>+992 71 457 7575</strong><p id="em" hidden style="margin-top:12px">Email: <a id="ea"></a></p></div>
+<a class="btn ag big" href="https://wa.me/992714577575" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg><span data-t="Навиштан дар WhatsApp|Написать в WhatsApp|Chat on WhatsApp"></span></a>
+</div>
+<form id="cf" class="rv" novalidate>
+<label class="fd"><span class="lb" data-t="Ному насаб|Имя и фамилия|Full name"></span><input type="text" name="n" autocomplete="name"></label>
+<label class="fd"><span class="lb" data-t="Рақами телефон|Номер телефона|Phone number"></span><input type="tel" name="p" inputmode="tel" autocomplete="tel"></label>
+<label class="fd"><span class="lb" data-t="Паём|Сообщение|Message"></span><textarea name="m" rows="4"></textarea></label>
+<p class="er" id="ce" role="alert"></p>
+<button class="btn wa" type="submit"><svg class="i"><use href="#wa"/></svg><span data-t="Фиристодан ба WhatsApp|Отправить в WhatsApp|Send to WhatsApp"></span></button>
+</form>
+</div>
+</div></section>
 </main>
 
-<svg style="position:absolute;width:0;height:0;opacity:0;pointer-events:none;">
-  <filter id="frosted">
-    <feTurbulence type="fractalNoise" baseFrequency="0.0125" numOctaves="3" result="noise"/>
-    <feDisplacementMap in="SourceGraphic" in2="noise" scale="80" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
-</svg>
-<div style="display:none;">
-  <model-viewer src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/blueberry.glb"></model-viewer>
-  <model-viewer src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb"></model-viewer>
+<footer>
+<div class="w">
+<div class="fg">
+<div><a class="logo" href="#home" style="color:#fff">MUBIX<i>/ TJ</i></a><p style="margin-top:12px">WhatsApp: +992 71 457 7575</p></div>
+<ul>
+<li><a href="#home" data-t="Асосӣ|Главная|Home"></a></li>
+<li><a href="#services" data-t="Хизматҳо|Услуги|Services"></a></li>
+<li><a href="#projects" data-t="Лоиҳаҳо|Проекты|Projects"></a></li>
+<li><a href="#how" data-t="Чӣ тавр кор мекунем|Как мы работаем|How We Work"></a></li>
+<li><a href="#order" data-t="Фармоиши вебсайт|Заказать сайт|Order a Website"></a></li>
+<li><a href="#faq" data-t="Саволҳо|Вопросы|FAQ"></a></li>
+<li><a href="#contact" data-t="Тамос|Контакты|Contact"></a></li>
+</ul>
+<div class="lg" role="group" aria-label="Language"><button data-l="tg">TJ</button><button data-l="ru">RU</button><button data-l="en">EN</button></div>
 </div>
+<div class="mw" aria-hidden="true">MUBIX TJ</div>
+<p class="cp">© <span id="yr"></span> MUBIX TJ. <span data-t="Ҳамаи ҳуқуқҳо ҳифз шудаанд.|Все права защищены.|All rights reserved."></span></p>
+</div>
+</footer>
+
+<a class="fw" href="https://wa.me/992714577575" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
 
 <script>
-const modelViewer = document.querySelector('#product-model');
-const berriesFG = document.querySelector('.berries-container');
-const berriesBG = document.querySelector('.berries-container-bg');
-const leavesBG = document.querySelector('.leaves-container');
-const allBerries = document.querySelectorAll('.berry');
-const cards = document.querySelectorAll('.card');
-let isSwitching = false;
-let switchSpin = 0;
-let blueTexture = null;
-let greenTexture = null;
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],LN=['tg','ru','en'],WA='992714577575',EMAIL='';
+let lang='tg',cur=0;try{lang=localStorage.getItem('mb')||'tg'}catch(e){}
+const P=s=>s.split('|')[LN.indexOf(lang)]||s.split('|')[0],D=s=>`data-t="${s}"`,esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const Y='Бале|Да|Yes',N='Не|Нет|No';
+const E1='Майдонҳои ҳатмиро пур кунед.|Заполните обязательные поля.|Please fill in the required fields.',E2='Рақами телефонро дуруст ворид кунед.|Введите корректный номер телефона.|Enter a valid phone number.',E3='Email нодуруст аст.|Некорректный email.|The email is not valid.';
+const BN=[['Кушода шабонарӯз|Работает круглосуточно|Open around the clock','Муштариён ҳар вақт маълумот мегиранд, ҳатто вақте ки шумо банд ҳастед.|Клиенты получают информацию в любое время, даже когда вы заняты.|Customers get information at any hour, even when you are busy.'],
+['Боварии бештар|Больше доверия|More trust','Тиҷорат бо сайти худ ҷиддитар ва боэътимодтар ба назар мерасад.|Бизнес со своим сайтом выглядит серьёзнее и надёжнее.|A business with its own site looks more serious and reliable.'],
+['Тамоси осон|Простая связь|Easy contact','WhatsApp, харита ва телефон дар як ҷо — муштарӣ зуд пайдо мекунад.|WhatsApp, карта и телефон в одном месте — клиент быстро вас находит.|WhatsApp, map and phone in one place, so customers find you fast.'],
+['Фурӯш ва фармоиш|Продажи и заказы|Sales and orders','Маҳсулотро нишон диҳед ва фармоиш қабул кунед.|Показывайте товары и принимайте заказы.|Show your products and take orders.']];
+const TY=[['Сайти тиҷоратӣ|Сайт компании|Business website','Дар бораи ширкат, хизматҳо ва тамос.|О компании, услугах и контактах.|Your company, services and contacts.'],
+['Мағозаи онлайн|Интернет-магазин|Online store','Каталог, нарх ва қабули фармоиш.|Каталог, цены и приём заказов.|Catalog, prices and order taking.'],
+['Сайти тарабхона|Сайт ресторана|Restaurant website','Меню, суратҳо ва бронкунии миз.|Меню, фото и бронирование столов.|Menu, photos and table booking.'],
+['Портфолио|Портфолио|Portfolio','Корҳои шумо дар як саҳифа.|Ваши работы на одной странице.|Your work on one page.'],
+['Telegram-бот|Telegram-бот|Telegram bot','Қабули фармоиш ва ҷавоб ба муштариён дар Telegram.|Приём заказов и ответы клиентам в Telegram.|Orders and customer replies inside Telegram.'],
+['AI-админ|AI-админ|AI admin','Ёвари зеҳнӣ барои сайт ва мессенҷер.|Умный помощник для сайта и мессенджеров.|A smart assistant for your site and messengers.'],
+['Барнома (App)|Приложение (App)|App','Барномаи мобилӣ ё веб-барнома барои бизнес.|Мобильное или веб-приложение для бизнеса.|A mobile or web app for your business.'],
+['Дигар|Другое|Other','Ғояи худро тавсиф кунед — мо мусоидат мекунем.|Опишите свою идею — мы поможем.|Describe your idea and we will help.']];
+const HW=[['Анкета|Анкета|Brief','Анкетаро пур мекунед.|Вы заполняете анкету.|You fill in the brief.'],
+['Муҳокима|Обсуждение|Discussion','Талаботро аниқ мекунем.|Уточняем детали.|We agree the details.'],
+['Сохтан|Разработка|Build','Месозем ва нишон медиҳем.|Делаем и показываем.|We build and show it.'],
+['Нашр|Запуск|Launch','Пас аз тасдиқи шумо.|После вашего одобрения.|After your approval.']];
+const FQ=[['Нарх чӣ қадар аст?|Сколько это стоит?|How much does it cost?','Аз хизмат ва ҳаҷм вобаста аст. Пас аз анкета нархи аниқро мегӯем.|Зависит от услуги и объёма. После анкеты назовём точную цену.|It depends on the service and scope. After the brief we give an exact price.'],
+['Чӣ қадар вақт мегирад?|Сколько времени займёт?|How long does it take?','Аз чанд рӯз то якчанд ҳафта, вобаста ба лоиҳа.|От нескольких дней до нескольких недель, в зависимости от проекта.|From a few days to a few weeks, depending on the project.'],
+['Домен ва хостинг лозим аст?|Нужны домен и хостинг?|Do I need a domain and hosting?','Бале, барои сайт. Дар интихоб кумак мекунем.|Да, для сайта. Поможем с выбором.|Yes, for a website. We help you choose.'],
+['Баъдтар тағйир додан мумкин аст?|Можно ли потом вносить изменения?|Can I make changes later?','Бале, тағйирот ва иловаҳоро ҳамеша дархост кардан мумкин аст.|Да, изменения и дополнения можно заказать в любое время.|Yes, changes and additions can be requested anytime.'],
+['Чӣ тавр фармоиш диҳам?|Как сделать заказ?|How do I order?','Анкетаро пур кунед ва тугмаи WhatsApp-ро пахш кунед.|Заполните анкету и нажмите кнопку WhatsApp.|Fill in the brief and press the WhatsApp button.']];
+const FT=['Саҳифаи асосӣ|Главная страница|Home page','Дар бораи мо|О нас|About us','Маҳсулот|Товары|Products','Хизматҳо|Услуги|Services','Нархҳо|Цены|Prices','Галереяи маҳсулот|Галерея товаров|Product gallery','Саҳифаи тамос|Страница контактов|Contact page','Харитаи Google|Google Карты|Google Maps','Тугмаи WhatsApp|Кнопка WhatsApp|WhatsApp button','Фармоиши онлайн|Онлайн-заказ|Online ordering','Назарҳои муштариён|Отзывы клиентов|Customer reviews','Telegram-бот|Telegram-бот|Telegram bot','AI-админ (ёвари зеҳнӣ)|AI-админ (умный помощник)|AI admin (smart assistant)','Барнома (App)|Приложение (App)|App'];
+const yn=(id,l)=>({id,l,k:'r',o:[Y,N]});
+const ST=[
+['Забон|Язык|Language',[{id:'lang',l:'Забони фармоиш ва паёми WhatsApp|Язык заказа и сообщения WhatsApp|Language of the order and WhatsApp message',k:'r',o:['Тоҷикӣ','Русский','English']}]],
+['Хизмат|Услуга|Service',[{id:'type',l:'Кадом хизмат лозим аст?|Что вам нужно?|What do you need?',k:'r',o:TY.map(x=>x[0]),r:1}]],
+['Имкониятҳо|Функции сайта|Website features',[{id:'feat',l:'Чиро интихоб мекунед (якчанд)|Выберите нужное (можно несколько)|Choose features (you can select several)',k:'c',o:FT,r:1}]],
+['Тарроҳӣ|Дизайн|Design',[{id:'colors',l:'Кадом рангҳоро дӯст медоред?|Какие цвета вам нравятся?|What colors do you prefer?',k:'t'},{id:'style',l:'Кадом услуб?|Какой стиль?|Which style do you like?',k:'r',o:['Минималистӣ|Минимализм|Minimalist','Муосир|Современный|Modern','Боҳашамат|Премиум|Luxury','Корпоративӣ|Корпоративный|Corporate']},{id:'ref',l:'Сайти намуна (истинод)|Сайт-пример (ссылка)|Reference website (link)',k:'t'}]],
+['Маводи сайт|Материалы|Content',[yn('logo','Логотип доред?|Есть логотип?|Do you have a logo?'),yn('photos','Акси маҳсулот доред?|Есть фото товаров?|Do you have product photos?'),yn('desc','Тавсифи маҳсулот ё хизматҳо доред?|Есть описания товаров или услуг?|Do you have descriptions?'),yn('domain','Домен доред?|Есть домен?|Do you have a domain?'),yn('hosting','Хостинг доред?|Есть хостинг?|Do you have hosting?')]],
+['Маълумоти иловагӣ|Дополнительно|Additional information',[{id:'days',l:'Фармоиш ба шумо дар чанд рӯз лозим аст?|Через сколько дней вам нужен заказ?|In how many days do you need the order?',k:'t'},{id:'extra',l:'Дақиқ нависед, ки чӣ гуна сайт мехоҳед|Опишите подробно, какой сайт вам нужен|Describe exactly what kind of website you want',k:'a'}]],
+['Маълумоти тамос|Ваши контакты|Your contact details',[{id:'name',l:'Ному насаб|Имя и фамилия|Full name',k:'t',r:1},{id:'phone',l:'Рақами телефон|Номер телефона|Phone number',k:'tel',r:1},{id:'email',l:'Email (ихтиёрӣ)|Email (по желанию)|Email (optional)',k:'email'},{id:'cm',l:'Усули дилхоҳи тамос|Предпочитаемый способ связи|Preferred contact method',k:'r',r:1,o:['WhatsApp','Telegram','Занг|Звонок|Phone call','Email']}]],
+['Тасдиқ|Проверка заказа|Order summary',[]]];
 
-// Preload textures & Warm up shaders
-modelViewer.addEventListener('load', async () => {
-    try {
-        blueTexture = await modelViewer.createTexture('https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/blue%20base%20color.jpg');
-        greenTexture = await modelViewer.createTexture('https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/green%20base%20color.jpg');
+const IC=['<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4"/>','<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4ZM3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>','<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>','<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>','<path d="M22 2 11 13M22 2l-7 20-4-9-9-4Z"/>','<rect width="18" height="11" x="3" y="9" rx="3"/><path d="M12 9V5M9 14h.01M15 14h.01M8 21h8"/><circle cx="12" cy="3.5" r="1.5"/>','<rect width="12" height="20" x="6" y="2" rx="2.5"/><path d="M11 18h2"/>','<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/>'];
+$('#hw').innerHTML=HW.map(([a,b])=>`<li><h3 ${D(a)}></h3><p ${D(b)}></p></li>`).join('');
+$('#fq').innerHTML=FQ.map(([a,b],i)=>`<details class="rv" style="--d:${i*.05}s"><summary ${D(a)}></summary><p ${D(b)}></p></details>`).join('');
 
-        if (modelViewer.model) {
-            const material = modelViewer.model.materials[0];
-            if (material && material.pbrMetallicRoughness.baseColorTexture) {
-                material.pbrMetallicRoughness.baseColorTexture.setTexture(blueTexture);
-                await new Promise(r => requestAnimationFrame(r));
-                material.pbrMetallicRoughness.baseColorTexture.setTexture(greenTexture);
-            }
-        }
-    } catch (e) { console.error("Texture preload failed", e); }
-});
+function fld(f){const g=f.k=='r'||f.k=='c';
+if(g)return`<fieldset class="fd"><legend class="lb" ${D(f.l)}></legend><div class="op">`+f.o.map((o,i)=>`<label><input type="${f.k=='r'?'radio':'checkbox'}" name="${f.id}" value="${f.id=='lang'?LN[i]:o}"><span ${D(o)}></span></label>`).join('')+'</div></fieldset>';
+const inp=f.k=='a'?`<textarea name="${f.id}" rows="6"></textarea>`:`<input name="${f.id}" type="${f.k=='t'?'text':f.k}"${f.k=='tel'?' inputmode="tel" autocomplete="tel"':''}${f.id=='name'?' autocomplete="name"':''}>`;
+return`<label class="fd"><span class="lb" ${D(f.l)}></span>${inp}</label>`}
+ST.forEach((s,i)=>{const e=document.createElement('section');e.className='st';e.innerHTML=`<h3 ${D(s[0])}></h3>`+s[1].map(fld).join('')+(i==7?`<dl class="sm" id="sm"></dl><p style="margin-bottom:16px;color:var(--mut)" ${D('Маълумотро санҷед ва тугмаро пахш кунед. WhatsApp бо паёми омода кушода мешавад — шумо онро худатон мефиристед.|Проверьте данные и нажмите кнопку. WhatsApp откроется с готовым сообщением — вы отправляете его сами.|Review your details and press the button. WhatsApp opens with the message ready; you send it yourself.')}></p><a class="btn wa big" id="wab" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg><span ${D('ФИРИСТОДАНИ ФАРМОИШ ТАВАССУТИ WHATSAPP|ОТПРАВИТЬ ЗАКАЗ В WHATSAPP|SEND ORDER VIA WHATSAPP')}></span></a>`:'');$('#fm').append(e)});
 
-cards.forEach(card => {
-    card.addEventListener('click', () => {
-        if (isSwitching) return;
-        cards.forEach(c => c.classList.remove('active'));
-        card.classList.add('active');
-        const flavor = card.dataset.flavor;
-        switchFlavor(flavor);
-    });
-});
+function data(){const d={};$$('#fm [name]').forEach(e=>{if(e.type=='radio'){if(e.checked)d[e.name]=e.value}else if(e.type=='checkbox'){if(e.checked)(d[e.name]=d[e.name]||[]).push(e.value)}else d[e.name]=e.value.trim()});d.lang=lang;return d}
+function rows(d){const r=[];ST.forEach(s=>s[1].forEach(f=>{let v=d[f.id];if(!v||!v.length)return;v=Array.isArray(v)?v.map(P).join(', '):f.id=='lang'?f.o[LN.indexOf(v)]:f.k=='r'?P(v):v;r.push([P(f.l),v])}));return r}
+function msg(){const H=['Фармоиши нав — MUBIX TJ','Новый заказ — MUBIX TJ','New order — MUBIX TJ'][LN.indexOf(lang)];return H+'\n\n'+rows(data()).map(a=>'*'+a[0]+':* '+a[1]).join('\n')}
+const wl=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+function sum(){$('#sm').innerHTML=rows(data()).map(a=>`<dt>${esc(a[0])}</dt><dd>${esc(a[1])}</dd>`).join('');$('#wab').href=wl(msg())}
+$('#wab').onclick=()=>{$('#wab').href=wl(msg())};
 
-async function switchFlavor(flavor) {
-    if (isSwitching) return;
-    isSwitching = true;
-    const body = document.body;
-    const berries = document.querySelectorAll('.berry');
-    const heroCenter = document.querySelector('.hero-center');
+function ok(i){const d=data();let m='';
+for(const f of ST[i][1]){const v=d[f.id];
+if(f.r&&(!v||!v.length)){m=E1;break}
+if(f.k=='tel'&&v.replace(/\D/g,'').length<7){m=E2;break}
+if(f.k=='email'&&v&&!/^\S+@\S+\.\S+$/.test(v)){m=E3;break}}
+$('#er').dataset.t=m;$('#er').textContent=m?P(m):'';return!m}
+function go(i,sc){cur=i;$$('.st').forEach((e,j)=>e.classList.toggle('on',j==i));$('#pb').style.width=(i+1)/8*100+'%';$('#sn').textContent=(i+1)+' / 8';$('#bk').style.visibility=i?'visible':'hidden';$('#nx').style.display=i==7?'none':'';$('#er').textContent='';$('#er').dataset.t='';$$('#stl li').forEach((e,j)=>{e.classList.toggle('on',j==i);e.classList.toggle('dn',j<i)});if(i==7)sum();if(sc)$('#order').scrollIntoView()}
+$('#nx').onclick=()=>{if(ok(cur))go(cur+1,1)};
+$('#bk').onclick=()=>go(cur-1,1);
+$('#fm').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.tagName!='TEXTAREA'){e.preventDefault();if(cur<7&&ok(cur))go(cur+1,1)}});
+$('#fm').addEventListener('change',e=>{if(e.target.name=='lang')setLang(e.target.value)});
 
-    // 1. Background Animation
-    const targetColors = flavor === 'blue' ?
-        { inner: '#0b4f8a', mid: '#04294e', outer: '#010c14' } :
-        { inner: '#0b8a78', mid: '#044e3b', outer: '#011411' };
+function applyLang(){document.documentElement.lang=lang;document.title=P('MUBIX TJ — Вебсайт, бот ва AI-админ|MUBIX TJ — Сайты, боты и AI-админ|MUBIX TJ — Websites, bots and AI admin');
+$$('[data-t]').forEach(e=>e.textContent=P(e.dataset.t));
+$$('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==lang));
+const r=$(`input[name=lang][value=${lang}]`);if(r)r.checked=true;if(cur==7)sum();rvS()}
+function setLang(l){lang=l;try{localStorage.setItem('mb',l)}catch(e){}applyLang()}
+$$('.lg button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 
-    gsap.to(body, {
-        '--bg-inner': targetColors.inner,
-        '--bg-mid': targetColors.mid,
-        '--bg-outer': targetColors.outer,
-        duration: 1.5,
-        ease: 'power2.inOut'
-    });
+$('#bg').onclick=()=>{const o=$('#nv').classList.toggle('open');$('#bg').setAttribute('aria-expanded',o)};
+$$('#nv a').forEach(a=>a.onclick=()=>{$('#nv').classList.remove('open');$('#bg').setAttribute('aria-expanded',false)});
 
-    // 2. Can Spin Animation (Simple 360 spin + blur with back settle)
-    const spinObj = { val: 0, blur: 0 };
-    gsap.to(spinObj, {
-        val: 360,
-        blur: 15,
-        duration: 0.6,
-        ease: "power2.in",
-        onUpdate: () => {
-            switchSpin = spinObj.val;
-            modelViewer.style.filter = `blur(${spinObj.blur}px)`;
-        },
-        onComplete: async () => {
-            // SWAP at peak
-            if (flavor === 'blue') {
-                body.classList.add('blue-theme');
-                if (modelViewer.model && blueTexture) {
-                    modelViewer.model.materials.forEach(material => {
-                        if (material.pbrMetallicRoughness.baseColorTexture) {
-                            material.pbrMetallicRoughness.baseColorTexture.setTexture(blueTexture);
-                        }
-                    });
-                }
-            } else {
-                body.classList.remove('blue-theme');
-                if (modelViewer.model && greenTexture) {
-                    modelViewer.model.materials.forEach(material => {
-                        if (material.pbrMetallicRoughness.baseColorTexture) {
-                            material.pbrMetallicRoughness.baseColorTexture.setTexture(greenTexture);
-                        }
-                    });
-                }
-            }
+$('#cf').onsubmit=e=>{e.preventDefault();const f=e.target,n=f.n.value.trim(),p=f.p.value.trim(),m=f.m.value.trim(),er=$('#ce');
+if(!n||p.replace(/\D/g,'').length<7){er.dataset.t=E1;er.textContent=P(E1);return}
+er.dataset.t='';er.textContent='';
+const t='MUBIX TJ\n*'+P('Ному насаб|Имя и фамилия|Full name')+':* '+n+'\n*'+P('Рақами телефон|Номер телефона|Phone number')+':* '+p+(m?'\n*'+P('Паём|Сообщение|Message')+':* '+m:'');
+window.open(wl(t),'_blank','noopener')};
 
-            gsap.to(spinObj, {
-                val: 720,
-                blur: 0,
-                duration: 1.5,
-                ease: "back.out(0.7)",
-                onUpdate: () => {
-                    switchSpin = spinObj.val;
-                    modelViewer.style.filter = `blur(${spinObj.blur}px)`;
-                },
-                onComplete: () => {
-                    switchSpin = 0;
-                    modelViewer.style.filter = 'none';
-                }
-            });
-        }
-    });
-
-    // 3. Berries "Hide & Reveal" with Dynamic Positioning
-    let completedBerries = 0;
-    berries.forEach((berry, i) => {
-        const bW = berry.offsetWidth / 2;
-        const bH = berry.offsetHeight / 2;
-        const centerX = (window.innerWidth / 2 - berry.offsetLeft - bW);
-        const centerY = (window.innerHeight / 2 - berry.offsetTop - bH);
-
-        const startAngle = parseFloat(berry.dataset.angle) || 0;
-        const currentBaseX = parseFloat(berry.dataset.baseX) || 0;
-        const currentBaseY = parseFloat(berry.dataset.baseY) || 0;
-
-        const nextBaseX = (Math.random() - 0.5) * 200;
-        const nextBaseY = (Math.random() - 0.5) * 200;
-
-        gsap.set(berry, {
-            rotation: startAngle,
-            x: currentBaseX,
-            y: currentBaseY
-        });
-
-        const berryTl = gsap.timeline();
-
-        berryTl.to(berry, {
-            x: centerX,
-            y: centerY,
-            rotation: startAngle + 45,
-            scale: 0.1,
-            opacity: 0,
-            duration: 0.5,
-            ease: "power2.in",
-            onComplete: () => {
-                berry.src = flavor === 'blue' ? 'https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/blueberry.glb' : 'https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb';
-                heroCenter.style.zIndex = 50;
-            }
-        })
-        .to(berry, {
-            duration: 0.3
-        })
-        .to(berry, {
-            onStart: () => {
-                heroCenter.style.zIndex = 1;
-            },
-            x: nextBaseX,
-            y: nextBaseY,
-            rotation: startAngle + 90,
-            scale: 1,
-            opacity: 1,
-            duration: 0.9,
-            ease: "back.out(1.5)",
-            onComplete: () => {
-                berry.dataset.angle = startAngle + 90;
-                berry.dataset.baseX = nextBaseX;
-                berry.dataset.baseY = nextBaseY;
-                berry.dataset.rx = 0;
-                berry.dataset.ry = 0;
-
-                completedBerries++;
-                if (completedBerries === berries.length) {
-                    isSwitching = false;
-                }
-            }
-        });
-    });
-}
-
-// Track berry states for smoothing
-allBerries.forEach(b => {
-    b.dataset.rx = 0; b.dataset.ry = 0; b.dataset.angle = Math.random() * 360;
-    b.dataset.baseX = 0; b.dataset.baseY = 0;
-    b.dataset.targetRx = 0; b.dataset.targetRy = 0;
-});
-
-let mouse = { x: 0, y: 0, px: 0, py: 0 };
-let currentMouse = { x: 0, y: 0 };
-
-window.addEventListener('mousemove', (e) => {
-    mouse.x = (e.clientX / window.innerWidth) - 0.5;
-    mouse.y = (e.clientY / window.innerHeight) - 0.5;
-    mouse.px = e.clientX;
-    mouse.py = e.clientY;
-});
-
-function animate() {
-    const time = Date.now() * 0.001;
-    currentMouse.x += (mouse.x - currentMouse.x) * 0.05;
-    currentMouse.y += (mouse.y - currentMouse.y) * 0.05;
-
-    // Tilt the product can + add switch spin
-    modelViewer.cameraOrbit = `${(currentMouse.x * 40) + switchSpin}deg ${90 + (currentMouse.y * 20)}deg 380%`;
-
-    // Update parallax containers - Always
-    berriesFG.style.transform = `translate(${currentMouse.x * 60}px, ${currentMouse.y * 60}px)`;
-    berriesBG.style.transform = `translate(${currentMouse.x * -30}px, ${currentMouse.y * -30}px)`;
-    leavesBG.style.transform = `translate(${currentMouse.x * -15}px, ${currentMouse.y * -15}px)`;
-
-    // Update each berry with its own smoothing and float - ONLY IF NOT SWITCHING
-    if (!isSwitching) {
-        allBerries.forEach((berry, i) => {
-            const berryRect = berry.getBoundingClientRect();
-            const berryX = berryRect.left + berryRect.width / 2;
-            const berryY = berryRect.top + berryRect.height / 2;
-
-            const diffX = mouse.px - berryX;
-            const diffY = mouse.py - berryY;
-            const distance = Math.sqrt(diffX * diffX + diffY * diffY);
-
-            let targetRx = 0, targetRy = 0, speedMult = 1;
-
-            if (distance < 400) {
-                const force = (400 - distance) / 400;
-                targetRx = (diffX / distance) * force * -80;
-                targetRy = (diffY / distance) * force * -80;
-                speedMult = 1 + force * 5;
-            }
-
-            let rx = parseFloat(berry.dataset.rx) || 0;
-            let ry = parseFloat(berry.dataset.ry) || 0;
-            let angle = parseFloat(berry.dataset.angle) || 0;
-            let baseX = parseFloat(berry.dataset.baseX) || 0;
-            let baseY = parseFloat(berry.dataset.baseY) || 0;
-
-            rx += (targetRx - rx) * 0.1;
-            ry += (targetRy - ry) * 0.1;
-            angle += 0.2 * speedMult;
-
-            berry.dataset.rx = rx;
-            berry.dataset.ry = ry;
-            berry.dataset.angle = angle;
-
-            // Floating effect
-            const dur = [5, 7, 6, 8, 5.5, 6.5, 9, 11, 10][i % 9];
-            const phase = (time + i * 0.7) * (Math.PI * 2 / dur);
-            const floatY = Math.sin(phase) * 15;
-            const floatAngle = Math.cos(phase) * 6;
-
-            berry.style.transform = `translate(calc(${rx + baseX}px), calc(${ry + baseY}px + ${floatY}px)) rotate(calc(${angle}deg + ${floatAngle}deg))`;
-        });
-    }
-
-    // Update leaves with float - ALWAYS
-    document.querySelectorAll('.leaf').forEach((leaf, i) => {
-        const dur = 10 + i * 2;
-        const phase = (time + i * 1.2) * (Math.PI * 2 / dur);
-        const floatY = Math.sin(phase) * 20;
-        const floatX = Math.cos(phase * 0.5) * 15;
-        const floatAngle = Math.sin(phase * 0.3) * 15;
-        leaf.style.transform = `translate(${floatX}px, ${floatY}px) rotate(${floatAngle}deg)`;
-    });
-
-    requestAnimationFrame(animate);
-}
-
-animate();
-
-// Bubbles Generator using bubble.png
-const bubblesContainer = document.getElementById('bubbles-container');
-function createBubble() {
-    if (!bubblesContainer) return;
-    const bubble = document.createElement('img');
-    bubble.src = 'https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/bubble.png';
-    bubble.className = 'bubble-img';
-    const size = Math.random() * 20 + 10 + 'px';
-    bubble.style.width = size;
-    bubble.style.height = 'auto';
-    bubble.style.left = Math.random() * 100 + '%';
-    bubble.style.bottom = '-50px';
-    bubble.style.opacity = Math.random() * 0.4 + 0.2;
-
-    const duration = Math.random() * 6 + 4;
-    bubble.style.animation = `floatUpImg ${duration}s linear forwards`;
-
-    bubblesContainer.appendChild(bubble);
-    setTimeout(() => bubble.remove(), duration * 1000);
-}
-setInterval(createBubble, 400);
+if(EMAIL){$('#em').hidden=false;$('#ea').textContent=EMAIL;$('#ea').href='mailto:'+EMAIL}
+$('#yr').textContent=new Date().getFullYear();
+const cv=$('#sky'),cx=cv.getContext('2d'),R=matchMedia('(prefers-reduced-motion:reduce)').matches;let W,H,SS=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;SS=Array.from({length:Math.min(150,W/7|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,v:Math.random()*.2+.04,a:Math.random()*6}))}
+function dr(){cx.clearRect(0,0,W,H);cx.fillStyle='#f3ecdc';for(const s of SS){if(!R){s.y+=s.v;s.a+=.012;if(s.y>H)s.y=0}cx.globalAlpha=.3+.4*Math.abs(Math.sin(s.a));cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.3);cx.fill()}if(!R)requestAnimationFrame(dr)}
+rs();dr();addEventListener('resize',()=>{rs();if(R)dr()});
+$('#stl').innerHTML=ST.map(s=>`<li><button type="button" ${D(s[0])}></button></li>`).join('');
+$('#stl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=$$('#stl button').indexOf(b);if(i<cur)go(i)};
+$$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{const r=$$('input[name=type]')[+a.dataset.pick];if(r){r.checked=true;go(2,0)}}));
+function rvS(){onS()}
+function onS(){const d=document.documentElement,m=d.scrollHeight-innerHeight;$('#sp').style.width=(m>0?scrollY/m*100:0)+'%';
+const t=$('#hw').getBoundingClientRect();$('#fl').style.height=Math.min(1,Math.max(0,(innerHeight*.6-t.top)/t.height))*100+'%';
+$$('#hw li').forEach(l=>l.classList.toggle('on',R||l.getBoundingClientRect().top<innerHeight*.62));}
+addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(e=>io.observe(e));
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.cd');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}});
+const NV=$$('#nv a'),SEC=NV.map(a=>$(a.getAttribute('href')));
+function spy(){let k=0;SEC.forEach((e,i)=>{if(e&&e.getBoundingClientRect().top<innerHeight*.4)k=i});NV.forEach((a,i)=>a.classList.toggle('on',i==k))}
+addEventListener('scroll',spy,{passive:true});
+go(0);applyLang();spy();
 </script>
 </body>
 </html>
